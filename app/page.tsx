@@ -1,126 +1,148 @@
 import Link from "next/link";
 
-const featuredTools = [
+const toolCards = [
   {
     name: "Media Converter",
-    description:
-      "Upload a file you own, choose an output goal, and present the workflow in a polished way.",
+    description: "把你自己的影音檔整理成想要的格式，作為第一個公開展示工具。",
     href: "/tools/media-converter",
-    status: "Featured",
+    status: "已上線",
   },
   {
     name: "Macro Analyzer",
-    description:
-      "A future workspace for FX, rates, and market note generation based on your own templates.",
-    href: "#next-up",
-    status: "Next",
+    description: "未來會放匯率、市場摘要、模板分析等工作型工具。",
+    href: "/tools",
+    status: "規劃中",
   },
   {
     name: "Life Ops",
-    description:
-      "A place for spreadsheet helpers, routines, and small personal automations.",
-    href: "#next-up",
-    status: "Backlog",
+    description: "整理 Excel、日常流程、自動化小功能，讓網站更有生活感。",
+    href: "/guide",
+    status: "待加入",
   },
 ];
 
-const notes = [
-  "Build small tools that save time in real life.",
-  "Turn research habits into repeatable systems.",
-  "Share finished work through calm, useful interfaces.",
+const highlights = [
+  "把日常需求做成真的可用的小工具",
+  "把工作思考整理成可以重複使用的系統",
+  "把作品與工具放在同一個網站，建立個人風格",
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(30,144,255,0.18),_transparent_32%),linear-gradient(180deg,_#f8fbff_0%,_#eef4ff_48%,_#ffffff_100%)] text-slate-950">
-      <section className="mx-auto flex w-full max-w-6xl flex-col gap-14 px-6 py-8 md:px-10 lg:px-12">
-        <header className="flex flex-col gap-6 rounded-[32px] border border-white/70 bg-white/80 px-6 py-5 shadow-[0_18px_80px_rgba(37,99,235,0.08)] backdrop-blur md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-blue-600">
-              Leon AI Toolbox
-            </p>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">
-              A personal site for useful AI tools, systems, and creative work.
-            </h1>
-          </div>
-          <nav className="flex flex-wrap items-center gap-3 text-sm font-medium text-slate-700">
-            <a className="rounded-full px-4 py-2 transition hover:bg-slate-100" href="#tools">
-              Tools
-            </a>
-            <a className="rounded-full px-4 py-2 transition hover:bg-slate-100" href="#about">
-              About
-            </a>
-            <Link
-              className="rounded-full bg-blue-600 px-5 py-2.5 text-white shadow-[0_10px_30px_rgba(37,99,235,0.28)] transition hover:bg-blue-700"
-              href="/tools/media-converter"
-            >
-              Open First Tool
-            </Link>
-          </nav>
-        </header>
-
-        <section className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-[36px] border border-blue-100 bg-white px-7 py-8 shadow-[0_20px_90px_rgba(15,23,42,0.08)] md:px-10 md:py-10">
+    <main className="bg-[radial-gradient(circle_at_top_left,_rgba(30,144,255,0.18),_transparent_32%),linear-gradient(180deg,_#f8fbff_0%,_#eef4ff_48%,_#ffffff_100%)] text-slate-950">
+      <section className="mx-auto flex w-full max-w-6xl flex-col gap-14 px-6 py-12 md:px-10 lg:px-12">
+        <section className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="rounded-[36px] border border-blue-100 bg-white px-7 py-9 shadow-[0_20px_90px_rgba(15,23,42,0.08)] md:px-10 md:py-10">
             <p className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-blue-700">
-              Personal Systems, Not Just Code
+              個人工具網站
             </p>
-            <h2 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-slate-950 md:text-6xl">
-              Build tools you actually use, then publish them as your body of work.
-            </h2>
+            <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-slate-950 md:text-6xl">
+              把平常真的會用到的 AI 工具，整理成自己的網站。
+            </h1>
             <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
-              This site is the public home for Leon&apos;s AI-assisted workflows:
-              practical tools for research, life admin, and creative projects.
+              這裡不是單純放程式碼，而是把研究、生活、創作裡有價值的小工具，
+              做成可以自己使用、也可以對外展示的作品集。
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 className="rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
-                href="/tools/media-converter"
+                href="/tools"
               >
-                Launch Media Converter
+                查看工具
               </Link>
-              <a
+              <Link
                 className="rounded-full border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
-                href="#tools"
+                href="/works"
               >
-                Browse Toolbox
-              </a>
+                看作品
+              </Link>
             </div>
           </div>
 
           <aside className="grid gap-4 rounded-[36px] border border-slate-200 bg-slate-950 p-6 text-white shadow-[0_22px_80px_rgba(15,23,42,0.22)]">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-300">
-              Current Direction
+              這個網站的方向
             </p>
             <ul className="grid gap-3">
-              {notes.map((note) => (
+              {highlights.map((item) => (
                 <li
-                  key={note}
+                  key={item}
                   className="rounded-3xl border border-white/10 bg-white/5 px-4 py-4 text-sm leading-7 text-slate-200"
                 >
-                  {note}
+                  {item}
                 </li>
               ))}
             </ul>
             <div className="rounded-3xl border border-blue-400/30 bg-blue-500/10 px-4 py-5">
               <p className="text-sm font-medium leading-7 text-blue-100">
-                First release focus: a polished media utility page you can share
-                on Vercel, then expand into deeper local tools.
+                目前第一版先放網站骨架、中文內容與第一個工具頁，之後再慢慢把真正的功能補進來。
               </p>
             </div>
           </aside>
         </section>
 
-        <section id="tools" className="grid gap-5">
+        <section className="grid gap-5">
           <div className="flex flex-col gap-2">
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-blue-600">
-              Toolbox
+              網站分類
             </p>
             <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
-              Start with one strong tool, then grow the system.
+              像一般網站一樣，有清楚的頁面結構。
             </h2>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
-            {featuredTools.map((tool) => (
+            <article className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">
+                主頁
+              </p>
+              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">
+                網站入口
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-slate-600">
+                讓第一次進來的人知道你是誰、這個網站在做什麼、有哪些工具與作品。
+              </p>
+            </article>
+            <article className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">
+                說明
+              </p>
+              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">
+                使用方式與定位
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-slate-600">
+                說明網站怎麼用、工具之後會怎麼發展、哪些功能會放公開版、哪些會放私用版。
+              </p>
+            </article>
+            <article className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-[0_18px_60px_rgba(15,23,42,0.06)]">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">
+                作品
+              </p>
+              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">
+                工具與創作集合
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-slate-600">
+                之後可以放音樂、研究筆記、AI 小工具、想法原型，讓這個站更像你自己的系統。
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section className="grid gap-5">
+          <div className="flex items-end justify-between gap-4">
+            <div className="flex flex-col gap-2">
+              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-blue-600">
+                第一批工具
+              </p>
+              <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+                先從一個能代表你的工具開始。
+              </h2>
+            </div>
+            <Link className="text-sm font-semibold text-blue-700" href="/tools">
+              前往工具頁
+            </Link>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {toolCards.map((tool) => (
               <article
                 key={tool.name}
                 className="group rounded-[28px] border border-slate-200 bg-white p-6 shadow-[0_18px_60px_rgba(15,23,42,0.06)] transition hover:-translate-y-1 hover:shadow-[0_28px_80px_rgba(15,23,42,0.1)]"
@@ -138,37 +160,10 @@ export default function Home() {
                   className="mt-6 inline-flex rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-800 transition group-hover:border-blue-200 group-hover:bg-blue-50 group-hover:text-blue-700"
                   href={tool.href}
                 >
-                  Explore
+                  查看內容
                 </Link>
               </article>
             ))}
-          </div>
-        </section>
-
-        <section
-          id="about"
-          className="grid gap-6 rounded-[32px] border border-slate-200 bg-white px-7 py-8 shadow-[0_20px_60px_rgba(15,23,42,0.06)] md:grid-cols-[1fr_1.2fr] md:px-10"
-        >
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-blue-600">
-              About This Site
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
-              A portfolio that works like a real tool shelf.
-            </h2>
-          </div>
-          <div className="grid gap-4 text-sm leading-8 text-slate-600 md:text-base">
-            <p>
-              The goal is simple: build small interfaces around real-life needs,
-              keep them elegant enough to share, and let the site itself become a
-              living record of how you think.
-            </p>
-            <p id="next-up">
-              Public deployments should stay on the safe side. For anything that
-              touches third-party media platforms, this site can present the UI
-              and product thinking, while heavier local-only workflows stay on
-              your machine or move to a private backend later.
-            </p>
           </div>
         </section>
       </section>
